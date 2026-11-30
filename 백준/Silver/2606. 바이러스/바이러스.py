@@ -1,21 +1,29 @@
-"""
-a <> b 양방향 연결
-"""
-def dfs(v):
-  visited[v] = 1
-  for i in graph[v]:
-    if visited[i] == 0:
-      dfs(i)
+C = int(input())
+pair = int(input())
+network = [[] for _ in range(C + 1)]
 
-N = int(input())
-M = int(input())
+visited = [False] * (C + 1)
 
-visited = [0] * (N+1)
-graph = [[] for _ in range(N+1)]
-for i in range(M):
-  a, b = list(map(int, input().split()))
-  graph[a].append(b)
-  graph[b].append(a)
+def dfs(n):
+    visited[n] = True
 
+    for com in network[n]:
+        if not visited[com]:
+            dfs(com)
+
+# 인접리스트 : 인덱스 = 각 컴퓨터, 요소 = 연결 컴퓨터
+for i in range(pair):
+    x, y = map(int, input().split())
+    network[x].append(y)
+    network[y].append(x)
+
+# 1번 컴퓨터 감염
 dfs(1)
-print(sum(visited) - 1)
+
+# 답 = 1번이 감염시킨 컴퓨터 수 = 방문배열 2번부터 탐색
+ans = 0
+for t in range(2, C + 1):
+    if visited[t] == True:
+        ans += 1
+
+print(ans)
