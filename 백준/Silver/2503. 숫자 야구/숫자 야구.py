@@ -1,29 +1,38 @@
-"""
-같은 숫자, 같은 위치 : 스트라이크
-다른 위치 : 볼
-"""
-
 from itertools import permutations
 
 N = int(input())
 questions = [list(map(int, input().split())) for _ in range(N)]
 
-ans = 0
-for p in permutations(range(1, 10), 3):
-    flag = 1
-    for question, strike, ball in questions:
-        s = 0
-        b = 0
-        q = list(map(int, str(question)))
-        for j in range(3):
-            if q[j] == p[j]:
-                s += 1
-            elif q[j] in p:
-                b += 1
-        if s != strike or b != ball:
+# [..][0] = 세자리수, [..][1] = 스트라이크, [..][2] = 볼
+# 위치, 숫자 다 같으면 스트라이크
+# 숫자 있고 위치 다르면 볼
+
+n = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+cnt = 0
+for num in permutations(n, 3):
+    flag = 0
+    # 한 추측쌍
+    for q in questions:
+        guess, strike, ball = q
+        guess_list = list(map(int, str(guess)))
+        
+        # 한 추측쌍 - 한 숫자에 대해 검사
+        strike_cnt, ball_cnt = 0, 0
+        for i in range(3):
+            if guess_list[i] in num:
+                if guess_list[i] == num[i]:
+                    strike_cnt += 1
+                else:
+                    ball_cnt += 1
+        
+        if not (strike_cnt == strike and ball_cnt == ball):
             flag = 0
             break
-    if flag == 1:
-        ans += 1
+        else:
+            flag = 1
 
-print(ans)
+    if flag == 1:
+        cnt += 1
+
+print(cnt)
