@@ -1,23 +1,25 @@
-# 백준 2805
-
 import sys
+input = sys.stdin.readline
 
-N, M = map(int, sys.stdin.readline().split())
-array = list(map(int, sys.stdin.readline().split()))
+N, M = map(int, input().split())
+trees = list(map(int, input().split()))
 
-start = 0
-end = max(array)
-result = 0
+# 적어도 M미터의 나무 - 절단기에 설정할 수 있는 높이의 최댓값
+right = max(trees)
+left = 0
 
-while(start <= end):
-    total = 0
-    mid = (start + end) // 2
-    for i in array:
-        if i > mid:
-            total += i - mid
-    if total < M:
-        end = mid - 1
+ans = 0
+while left <= right:
+    cnt = 0
+    mid = (left + right) // 2
+    for t in trees:
+        if t - mid > 0:
+            cnt += (t - mid)
+    
+    if cnt < M:
+        right = mid - 1
     else:
-        result = mid
-        start = mid + 1
-print(result)
+        ans = mid
+        left = mid + 1
+
+print(ans)
